@@ -1,3 +1,4 @@
+🌐 Live demo: https://soshixos.github.io/endlessafe-ai-ops/
 🔗 GitHub: https://github.com/soshixos/endlessafe-ai-ops
 
 # Endlessafe AI Ops — Prototipe
