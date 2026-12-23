@@ -1,6 +1,6 @@
 {
   "labelled_invoices": 2,
   "extraction_accuracy": 1.0,
-  "mean_latency_s": 0.0,
+  "mean_latency_s": 0.001,
   "note": "Akurasi dihitung pada sample berlabel (2 invoice jelas). Invoice ambigu sengaja dibuat untuk menguji human-review, bukan untuk dihitung sebagai benar/salah."
 }

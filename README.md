@@ -1,7 +1,7 @@
 🌐 Live demo: https://soshixos.github.io/endlessafe-ai-ops/
 🔗 GitHub: https://github.com/soshixos/endlessafe-ai-ops
 
-# Endlessafe AI Ops — Prototipe
+# AI Ops — Prototipe
 
 > **English summary:** A working prototype of an internal AI assistant for a
 > fire-protection & safety-equipment distributor: internal document search
@@ -9,16 +9,16 @@
 > operational report drafting, and an accuracy / latency / cost evaluation
 > harness — with human-in-the-loop review, role-based access control, and
 > PII redaction. Built December 2026 by Yuni Agung Saputra to demonstrate
-> AI Engineer skills for the AI Engineer role at PT Endlessafe Sinergi
-> Safetindo (Glints, Bintaro, Tangerang Selatan, Rp 5–7 jt, Hybrid).
+> AI Engineer skills for AI Engineer / AI automation roles in general.
 > It is a prototype — not employment, not production, and not real company data.
 
 ## Penjelasan jujur (baca dulu)
 
-Prototipe ini dibuat **Desember 2026** sebagai bukti skill untuk melamar
-**AI Engineer — PT Endlessafe Sinergi Safetindo**.
+Prototipe ini dibuat **Desember 2026** sebagai bukti skill universal
+untuk melamar peran AI Engineer / AI automation — bukan untuk satu
+lowongan atau satu perusahaan tertentu.
 Prototipe ini **BUKAN**:
-- pengalaman kerja di PT Endlessafe atau perusahaan manapun,
+- pengalaman kerja di perusahaan manapun,
 - sistem produksi yang sedang berjalan,
 - data operasional nyata (semua SOP, invoice, dan data penjualan di `data/`
   adalah sample fiktif yang saya tulis untuk keperluan demo).
@@ -26,12 +26,12 @@ Prototipe ini **BUKAN**:
 Yang **BENAR** dari prototipe ini:
 - Kode Python (stdlib saja) yang benar-benar dijalankan — output di `outputs/`
   dihasilkan dari run nyata, bukan ditulis tangan.
-- 4 workflow yang memetakan langsung ke tugas di lowongan.
+- 4 workflow yang memetakan langsung ke tugas umum AI Engineer internal.
 - Test otomatis (stdlib unittest) yang lolos.
 
-## Lowongan → bukti di prototipe
+## Tugas AI Engineer → bukti di prototipe
 
-| Persyaratan / tugas lowongan | Bukti di prototipe |
+| Persyaratan / tugas umum | Bukti di prototipe |
 |---|---|
 | Pendidikan min Diploma; pengalaman 1–3 th AI/ML | S1 Agroteknologi (Jan 2026, di atas minimum). Pengalaman formal 1–3 th **belum ada** — prototipe ini bukti kerja praktiknya, bukan klaim pengalaman |
 | Python + pustaka AI/ML | `src/` Python; TF-IDF retrieval, validasi, dan evaluasi diimplementasi sendiri (stdlib, tanpa dependensi) |
@@ -43,8 +43,8 @@ Yang **BENAR** dari prototipe ini:
 | Otomatisasi alur kerja | `src/main.py --demo` menjalankan keempat workflow end-to-end |
 | Uji akurasi, konsistensi, waktu respons, biaya | Workflow 04 — `eval_report.json` (akurasi sample, latensi rata-rata) + `cost_report.json` (estimasi token/biaya per langkah) |
 | Mekanisme pemeriksaan manusia | Confidence < 0,8 atau validasi gagal → `approvals.json` (status `pending`, hanya supervisor/admin yang boleh menyetujui) |
-| Redis (tag skill lowongan) | `src/search.py` — `RedisCache` dengan interface GET/SETEX yang sama dengan redis-py; backend demo in-memory, tinggal ganti ke `redis.Redis(...)` bila ada server Redis |
-| Computer Vision / NLP / Deep Learning (tag skill) | **Tidak diklaim.** Tag ini ada di lowongan, tapi prototipe ini fokus ke NLP/RAG + ekstraksi dokumen — yang sesuai tugasnya. CV tidak boleh diklaim menguasai CV/Deep Learning dari prototipe ini |
+| Redis (tag skill yang umum diminta) | `src/search.py` — `RedisCache` dengan interface GET/SETEX yang sama dengan redis-py; backend demo in-memory, tinggal ganti ke `redis.Redis(...)` bila ada server Redis |
+| Computer Vision / NLP / Deep Learning (tag skill) | **Tidak diklaim.** Tag ini umum muncul di lowongan AI Engineer, tapi prototipe ini fokus ke NLP/RAG + ekstraksi dokumen — yang sesuai tugasnya. CV tidak boleh diklaim menguasai CV/Deep Learning dari prototipe ini |
 | Mendokumentasikan integrasi, batasan, cara pakai | README ini + `docs/process-audit.md` |
 
 ## Arsitektur
@@ -74,7 +74,7 @@ flowchart LR
 ## Cara menjalankan
 
 ```bash
-cd endlessafe-ai-ops
+cd ai-ops
 python3 src/main.py --demo                 # semua 4 workflow
 python3 src/main.py --workflow search      # hanya pencarian dokumen
 python3 src/main.py --workflow invoice     # hanya ekstraksi invoice
@@ -105,7 +105,7 @@ curl -X POST localhost:8001/extract \
 
 ## Skrip demo interview (3 menit)
 
-1. **(30 dtk)** "Lowongan ini butuh AI Engineer yang membangun solusi internal
+1. **(30 dtk)** "Peran ini butuh AI Engineer yang membangun solusi internal
    yang bisa diukur dan aman — bukan demo chatbot. Saya membangun prototipe ini
    supaya saya bisa menunjukkan cara saya berpikir, bukan cuma klaim di CV."
 2. **(60 dtk)** Jalankan `python3 src/main.py --demo`. Tunjukkan: pertanyaan SOP

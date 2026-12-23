@@ -33,7 +33,7 @@
     {
       "step": "invoice:invoice-02-helmet.txt",
       "mode": "rule_based_fallback",
-      "input_tokens_est": 92,
+      "input_tokens_est": 93,
       "output_tokens_est": 95,
       "cost_usd_est": 0.0
     },

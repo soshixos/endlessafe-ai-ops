@@ -1,9 +1,9 @@
-# Audit Proses — Endlessafe AI Ops (AS-IS vs TO-BE)
+# Audit Proses — AI Ops (AS-IS vs TO-BE)
 
-Konteks: PT Endlessafe Sinergi Safetindo adalah distributor fire protection
-dan safety equipment (Bintaro, Tangerang Selatan). Semua angka waktu di bawah
-ini adalah **ESTIMASI** untuk keperluan demo — bukan hasil pengukuran di
-perusahaan nyata, karena saya tidak punya akses ke proses internal mereka.
+Konteks: domain sample-nya adalah distributor fire protection dan safety
+equipment (satu contoh perusahaan). Semua angka waktu di bawah ini adalah
+**ESTIMASI** untuk keperluan demo — bukan hasil pengukuran di perusahaan
+nyata, karena saya tidak punya akses ke proses internal perusahaan mana pun.
 
 ## 1. Pencarian dokumen internal (SOP)
 
