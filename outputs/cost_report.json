@@ -1,0 +1,55 @@
+{
+  "total_cost_usd_est": 0.0,
+  "currency_note": "USD, ESTIMASI",
+  "entries": [
+    {
+      "step": "sop_qa",
+      "mode": "rule_based_fallback",
+      "input_tokens_est": 14,
+      "output_tokens_est": 67,
+      "cost_usd_est": 0.0
+    },
+    {
+      "step": "sop_qa",
+      "mode": "rule_based_fallback",
+      "input_tokens_est": 11,
+      "output_tokens_est": 67,
+      "cost_usd_est": 0.0
+    },
+    {
+      "step": "sop_qa",
+      "mode": "rule_based_fallback",
+      "input_tokens_est": 16,
+      "output_tokens_est": 79,
+      "cost_usd_est": 0.0
+    },
+    {
+      "step": "invoice:invoice-01-apar.txt",
+      "mode": "rule_based_fallback",
+      "input_tokens_est": 104,
+      "output_tokens_est": 96,
+      "cost_usd_est": 0.0
+    },
+    {
+      "step": "invoice:invoice-02-helmet.txt",
+      "mode": "rule_based_fallback",
+      "input_tokens_est": 92,
+      "output_tokens_est": 95,
+      "cost_usd_est": 0.0
+    },
+    {
+      "step": "invoice:invoice-03-ragu.txt",
+      "mode": "rule_based_fallback",
+      "input_tokens_est": 115,
+      "output_tokens_est": 53,
+      "cost_usd_est": 0.0
+    },
+    {
+      "step": "report",
+      "mode": "rule_based_fallback",
+      "input_tokens_est": 28,
+      "output_tokens_est": 120,
+      "cost_usd_est": 0.0
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+INVOICE — (scan buram, sebagian tidak terbaca)
+Nomor: INV-2026-11?? (angka terakhir tidak terbaca)
+Tanggal: 2026-12-?? (tanggal tidak jelas)
+Vendor: PT Proteksi Api Nusantara
+
+Barang:
+- APAR Powder ABC — jumlah tidak jelas — harga per unit tidak terbaca
+
+Total: Rp 8.??? .000 (angka tengah tidak terbaca)
+
+Catatan: Dokumen ini sengaja dibuat ambigu untuk demo — ekstraksi
+harus memberi confidence rendah dan masuk antrean human review,
+bukan ditebak oleh sistem.

@@ -1,0 +1,19 @@
+[
+  {
+    "type": "invoice_review",
+    "file": "invoice-03-ragu.txt",
+    "reason": "confidence < 0,8 atau validasi gagal",
+    "fields": {
+      "doc_type": "invoice",
+      "nomor": null,
+      "tanggal": null,
+      "vendor": "PT Proteksi Api Nusantara",
+      "total": null,
+      "items": []
+    },
+    "confidence": 0.45,
+    "approver_role_required": "supervisor",
+    "can_current_actor_approve": false,
+    "status": "pending"
+  }
+]

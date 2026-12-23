@@ -1,0 +1,15 @@
+INVOICE — PT ENDLESSAFE SINERGI SAFETINDO
+Nomor: INV-2026-1143
+Tanggal: 2026-12-12
+Vendor: CV Safety Mandiri
+Pelanggan: PT Endlessafe Sinergi Safetindo (pembelian stok)
+
+Barang:
+- Helm Safety SNI putih — 50 unit — Rp 145.000/unit
+- Harness Full Body — 15 unit — Rp 680.000/unit
+
+Subtotal: Rp 17.450.000
+PPN 11%: Rp 1.919.500
+Total: Rp 19.369.500
+
+Jatuh tempo: 2026-12-26

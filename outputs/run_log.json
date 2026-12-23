@@ -1,0 +1,81 @@
+{
+  "run_id": "20261223T150901Z",
+  "llm_mode": "rule_based_fallback",
+  "workflows_run": [
+    "search",
+    "invoice",
+    "report",
+    "eval"
+  ],
+  "actor_role": "staff",
+  "docs_searched": 3,
+  "invoices_processed": 3,
+  "approvals_pending": 1,
+  "report_drafted": true,
+  "cache": {
+    "hits": 0,
+    "misses": 3
+  },
+  "audit_events": [
+    {
+      "actor": "staff",
+      "action": "read",
+      "resource": "sop-penanganan-komplain.md",
+      "allowed": true
+    },
+    {
+      "actor": "staff",
+      "action": "read",
+      "resource": "sop-pengiriman-safety-equipment.md",
+      "allowed": true
+    },
+    {
+      "actor": "staff",
+      "action": "read",
+      "resource": "sop-apar-inspeksi.md",
+      "allowed": true
+    },
+    {
+      "actor": "staff",
+      "action": "read",
+      "resource": "sop-apar-inspeksi.md",
+      "allowed": true
+    },
+    {
+      "actor": "staff",
+      "action": "read",
+      "resource": "sop-penanganan-komplain.md",
+      "allowed": true
+    },
+    {
+      "actor": "staff",
+      "action": "read",
+      "resource": "sop-harga-supplier.md",
+      "allowed": false
+    },
+    {
+      "actor": "staff",
+      "action": "read",
+      "resource": "sop-pengiriman-safety-equipment.md",
+      "allowed": true
+    },
+    {
+      "actor": "staff",
+      "action": "read",
+      "resource": "sop-penanganan-komplain.md",
+      "allowed": true
+    },
+    {
+      "actor": "staff",
+      "action": "read",
+      "resource": "sop-harga-supplier.md",
+      "allowed": false
+    }
+  ],
+  "alerts": [
+    {
+      "level": "error",
+      "message": "validasi invoice-03-ragu.txt gagal: ['nomor invoice kosong', 'tanggal kosong', 'total kosong', 'confidence di bawah 0,8']"
+    }
+  ]
+}

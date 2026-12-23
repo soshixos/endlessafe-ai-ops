@@ -1,0 +1,13 @@
+{
+  "run_id": "20261223T150901Z",
+  "summary": "Total penjualan sample Des 2026: Rp 61,500,000. Per kategori: {'APAR': 39700000, 'APD': 21800000}. Baris data: 6.",
+  "title": "Draf Laporan Operasional — Desember 2026",
+  "body": "Berdasarkan data penjualan Desember 2026, kategori APAR menyumbang porsi terbesar dari total penjualan pada sample ini. Detail angka ada di ringkasan terlampir; draf ini wajib direview manusia sebelum dipakai untuk keputusan.",
+  "highlights": [
+    "Total penjualan sample Des 2026: Rp 61,500,000. Per kategori: {'APAR': 39700000, 'APD': 21800000}. Baris data: 6."
+  ],
+  "needs_human_review": true,
+  "mode": "rule_based_fallback",
+  "valid": true,
+  "status": "draft_pending_review"
+}

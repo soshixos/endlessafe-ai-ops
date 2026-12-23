@@ -1,0 +1,16 @@
+INVOICE — PT ENDLESSAFE SINERGI SAFETINDO
+Nomor: INV-2026-1142
+Tanggal: 2026-12-10
+Vendor: PT Proteksi Api Nusantara
+Pelanggan: PT Cakra Guna Disribusi
+
+Barang:
+- APAR Powder ABC 6 kg — 20 unit — Rp 850.000/unit
+- APAR CO2 5 kg — 10 unit — Rp 1.250.000/unit
+
+Subtotal: Rp 29.500.000
+PPN 11%: Rp 3.245.000
+Total: Rp 32.745.000
+
+Jatuh tempo: 2026-12-24
+Catatan: Sertifikat SNI disertakan. Pengiriman ke gudang Bintaro.

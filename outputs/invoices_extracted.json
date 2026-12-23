@@ -1,0 +1,66 @@
+[
+  {
+    "run_id": "20261223T150901Z",
+    "file": "invoice-01-apar.txt",
+    "nomor": "INV-2026-1142",
+    "tanggal": "2026-12-10",
+    "vendor": "PT Proteksi Api Nusantara",
+    "total": "Rp 32.745.000",
+    "items": [
+      {
+        "nama": "APAR Powder ABC 6 kg",
+        "jumlah": 20,
+        "harga_satuan": "850.000"
+      },
+      {
+        "nama": "APAR CO2 5 kg",
+        "jumlah": 10,
+        "harga_satuan": "1.250.000"
+      }
+    ],
+    "confidence": 0.92,
+    "latency_s": 0.001,
+    "mode": "rule_based_fallback",
+    "status": "approved_auto",
+    "validation_errors": ""
+  },
+  {
+    "run_id": "20261223T150901Z",
+    "file": "invoice-02-helmet.txt",
+    "nomor": "INV-2026-1143",
+    "tanggal": "2026-12-12",
+    "vendor": "CV Safety Mandiri",
+    "total": "Rp 19.369.500",
+    "items": [
+      {
+        "nama": "Helm Safety SNI putih",
+        "jumlah": 50,
+        "harga_satuan": "145.000"
+      },
+      {
+        "nama": "Harness Full Body",
+        "jumlah": 15,
+        "harga_satuan": "680.000"
+      }
+    ],
+    "confidence": 0.92,
+    "latency_s": 0.0,
+    "mode": "rule_based_fallback",
+    "status": "approved_auto",
+    "validation_errors": ""
+  },
+  {
+    "run_id": "20261223T150901Z",
+    "file": "invoice-03-ragu.txt",
+    "nomor": null,
+    "tanggal": null,
+    "vendor": "PT Proteksi Api Nusantara",
+    "total": null,
+    "items": [],
+    "confidence": 0.45,
+    "latency_s": 0.0,
+    "mode": "rule_based_fallback",
+    "status": "needs_human_review",
+    "validation_errors": "nomor invoice kosong; tanggal kosong; total kosong; confidence di bawah 0,8"
+  }
+]
