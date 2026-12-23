@@ -1,8 +1,8 @@
-INVOICE — PT DISTRIBUSI NUSANTARA (CONTOH)
+INVOICE — PT ENDLESSAFE SINERGI SAFETINDO
 Nomor: INV-2026-1143
 Tanggal: 2026-12-12
 Vendor: CV Safety Mandiri
-Pelanggan: perusahaan distributor (contoh) (pembelian stok)
+Pelanggan: PT Endlessafe Sinergi Safetindo (pembelian stok)
 
 Barang:
 - Helm Safety SNI putih — 50 unit — Rp 145.000/unit

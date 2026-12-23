@@ -1,4 +1,4 @@
-INVOICE — PT DISTRIBUSI NUSANTARA (CONTOH)
+INVOICE — PT ENDLESSAFE SINERGI SAFETINDO
 Nomor: INV-2026-1142
 Tanggal: 2026-12-10
 Vendor: PT Proteksi Api Nusantara
@@ -13,4 +13,4 @@ PPN 11%: Rp 3.245.000
 Total: Rp 32.745.000
 
 Jatuh tempo: 2026-12-24
-Catatan: Sertifikat SNI disertakan. Pengiriman ke gudang pusat.
+Catatan: Sertifikat SNI disertakan. Pengiriman ke gudang Bintaro.

@@ -6,7 +6,7 @@
       "step": "sop_qa",
       "mode": "rule_based_fallback",
       "input_tokens_est": 14,
-      "output_tokens_est": 67,
+      "output_tokens_est": 68,
       "cost_usd_est": 0.0
     },
     {
@@ -33,7 +33,7 @@
     {
       "step": "invoice:invoice-02-helmet.txt",
       "mode": "rule_based_fallback",
-      "input_tokens_est": 93,
+      "input_tokens_est": 92,
       "output_tokens_est": 95,
       "cost_usd_est": 0.0
     },

@@ -77,5 +77,5 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "8001"))
-    print(f"AI Ops API on http://localhost:{port} (llm_mode={LLM.mode})")
+    print(f"Endlessafe AI Ops API on http://localhost:{port} (llm_mode={LLM.mode})")
     HTTPServer(("127.0.0.1", port), Handler).serve_forever()

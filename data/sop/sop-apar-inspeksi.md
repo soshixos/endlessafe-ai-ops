@@ -1,7 +1,7 @@
 # SOP Inspeksi APAR (Alat Pemadam Api Ringan)
 
 Klasifikasi: internal — staf gudang dan teknisi.
-Berlaku untuk semua APAR powder ABC, CO2, dan foam yang dijual dan diservis perusahaan distributor (contoh).
+Berlaku untuk semua APAR powder ABC, CO2, dan foam yang dijual dan diservis PT Endlessafe Sinergi Safetindo.
 
 ## 1. Jadwal inspeksi
 - Inspeksi visual bulanan: cek segel, pin, selang, dan tekanan pada gauge.

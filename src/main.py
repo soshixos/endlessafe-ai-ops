@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AI Ops — demo end-to-end (stdlib only, no API key needed).
+"""Endlessafe AI Ops — demo end-to-end (stdlib only, no API key needed).
 
     python3 src/main.py --demo            # all 4 workflows
     python3 src/main.py --workflow search # 1. pencarian dokumen internal (RAG + Redis cache)
@@ -7,9 +7,8 @@
     python3 src/main.py --workflow report # 3. draf laporan operasional
     python3 src/main.py --workflow eval   # 4. evaluasi akurasi / latensi / biaya
 
-Workflows map 1:1 to the common tasks of an internal AI Engineer:
-internal doc search, invoice extraction, report drafting, and
-accuracy / latency / cost evaluation with human review.
+Workflows map 1:1 to the job description of AI Engineer,
+PT Endlessafe Sinergi Safetindo (Glints, Bintaro, Rp 5-7 jt, Hybrid).
 Without OPENAI_API_KEY the LLM steps use the rule-based fallback in
 llm.py — labelled clearly, NOT a real LLM. Outputs land in outputs/.
 """
@@ -207,7 +206,7 @@ def workflow_eval():
 
 
 def main():
-    ap = argparse.ArgumentParser(description="AI Ops demo")
+    ap = argparse.ArgumentParser(description="Endlessafe AI Ops demo")
     ap.add_argument("--demo", action="store_true")
     ap.add_argument("--workflow", choices=["search", "invoice", "report", "eval"])
     args = ap.parse_args()
