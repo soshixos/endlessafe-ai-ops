@@ -1,5 +1,4 @@
 🌐 Live demo: https://soshixos.github.io/endlessafe-ai-ops/
-🔗 GitHub: https://github.com/soshixos/endlessafe-ai-ops
 
 # AI Ops — Prototipe
 
@@ -14,9 +13,8 @@
 
 ## Penjelasan jujur (baca dulu)
 
-Prototipe ini dibuat **Desember 2026** sebagai bukti skill universal
-untuk melamar peran AI Engineer / AI automation — bukan untuk satu
-lowongan atau satu perusahaan tertentu.
+Prototipe ini dibuat **Desember 2026** sebagai demo skill
+untuk peran AI Engineer / AI automation.
 Prototipe ini **BUKAN**:
 - pengalaman kerja di perusahaan manapun,
 - sistem produksi yang sedang berjalan,

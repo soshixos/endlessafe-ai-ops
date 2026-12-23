@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>Endlessafe AI Ops</title>
+<title>AI Ops Universal — Platform Operasi AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -69,7 +69,8 @@
     50%{box-shadow:0 8px 42px color-mix(in srgb,var(--accent) 80%,transparent)}}
   .brand h1{font-size:17px;margin:0;letter-spacing:.14em;font-weight:800;white-space:nowrap}
   .brand h1 span{color:var(--accent);transition:color .6s}
-  .brand small{display:block;font-size:10px;letter-spacing:.32em;color:var(--dim);font-weight:600;margin-top:2px}
+  .brand small{display:block;font-size:10px;letter-spacing:.32em;color:var(--dim);font-weight:600;margin-top:2px;transition:opacity .35s,transform .35s}
+  .brand small.swap{opacity:0;transform:translateY(3px)}
   .live{display:flex;gap:8px;pointer-events:auto;align-items:center}
   .chip{display:flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--line);
     border-radius:999px;background:var(--glass);backdrop-filter:blur(12px);
@@ -350,7 +351,7 @@
     background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--c) 30%,transparent),transparent);
     border-bottom:2px solid var(--c)}
   .cam.scanning .sweep{animation:scan 1.6s ease-in-out}
-  .cam svg.apar{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);height:196px;z-index:2;
+  .cam svg.subject{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);height:196px;z-index:2;
     filter:drop-shadow(0 18px 24px rgba(0,0,0,.55))}
   .bbox{position:absolute;z-index:5;border:1.8px solid var(--bc,#34d399);border-radius:7px;opacity:0;
     transform:scale(1.14);transition:.45s cubic-bezier(.2,.9,.3,1.3);pointer-events:none}
@@ -446,7 +447,7 @@
   #panel::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
     background:radial-gradient(340px 220px at var(--mx,20%) var(--my,0%),color-mix(in srgb,var(--c) 13%,transparent),transparent 70%)}
   nav button{transform-origin:50% 100%}
-  .cam.thermal svg.apar{filter:hue-rotate(115deg) saturate(2.4) brightness(1.15) drop-shadow(0 18px 24px rgba(0,0,0,.55))}
+  .cam.thermal svg.subject{filter:hue-rotate(115deg) saturate(2.4) brightness(1.15) drop-shadow(0 18px 24px rgba(0,0,0,.55))}
   .cam.thermal{background:radial-gradient(420px 240px at 50% 30%,rgba(20,60,90,.8),rgba(2,10,24,.96) 78%)}
 
   /* api playground */
@@ -537,9 +538,9 @@
 <body>
 <div id="intro" aria-hidden="true">
   <div class="box">
-    <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6z"/></svg>
     <div class="bar"><i></i></div>
-    <p>ENDLESSAFE AI OPS</p>
+    <p>UNIVERSAL AI OPS</p>
     <div id="introPct">0%</div>
   </div>
 </div>
@@ -557,11 +558,11 @@
 <header>
   <div class="brand">
     <div class="mark" aria-hidden="true">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3-2.2 4.6-2.2 7a2.4 2.4 0 0 0 4.8 0c0-1-.6-1.8-1.1-2.6C15.6 9 17 10.6 17 13a5 5 0 0 1-10 0c0-4 4-6 5-10z"/></svg>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-24 12 12)"/><circle cx="12" cy="12" r="2.6" fill="#fff" stroke="none"/><circle cx="19.2" cy="6.8" r="1.5" fill="#fff" stroke="none"/></svg>
     </div>
     <div>
-      <h1>ENDLESSAFE <span>AI OPS</span></h1>
-      <small>RUANG KENDALI · DEMO</small>
+      <h1>AI OPS <span>UNIVERSAL</span></h1>
+      <small id="industryTag">UNTUK SEMUA INDUSTRI</small>
     </div>
   </div>
   <div class="live">
@@ -599,7 +600,7 @@
 <aside id="hud" aria-label="Statistik hari ini">
   <div class="stat" style="--c:#22d3ee"><b id="stDoc">0</b><span>Dokumen terindeks</span>
     <div class="mini"><i style="height:40%"></i><i style="height:65%"></i><i style="height:52%"></i><i style="height:80%"></i><i style="height:70%"></i><i style="height:95%"></i><i style="height:85%"></i></div></div>
-  <div class="stat" style="--c:#ff5a1f"><b id="stInv">0</b><span>Invoice diproses</span>
+  <div class="stat" style="--c:#ff5a1f"><b id="stInv">0</b><span>Dokumen diproses</span>
     <div class="mini"><i style="height:55%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:62%"></i><i style="height:90%"></i><i style="height:78%"></i><i style="height:100%"></i></div></div>
   <div class="stat" style="--c:#2dd4bf"><b id="stApi">0</b><span>Permintaan API</span>
     <div class="mini"><i style="height:48%"></i><i style="height:72%"></i><i style="height:60%"></i><i style="height:86%"></i><i style="height:70%"></i><i style="height:94%"></i><i style="height:82%"></i></div></div>
@@ -648,7 +649,7 @@
 
 <div id="palette" role="dialog" aria-label="Cari modul atau aksi">
   <div class="box">
-    <input id="palInput" type="text" placeholder="Cari modul atau aksi…  (mis. invoice, tur, tema)" autocomplete="off">
+    <input id="palInput" type="text" placeholder="Cari modul atau aksi…  (mis. dokumen, tur, tema)" autocomplete="off">
     <div id="palList"></div>
   </div>
 </div>
@@ -656,7 +657,7 @@
 <div id="help" role="dialog" aria-label="Bantuan pintasan">
   <div class="box">
     <h2>Pintasan &amp; gestur</h2>
-    <p>Jelajahi 9 modul ruang kendali AI Ops.</p>
+    <p>Jelajahi 9 modul platform AI universal — untuk semua industri.</p>
     <div class="keys">
       <div><kbd>1–9</kbd> Buka modul</div>
       <div><kbd>←</kbd><kbd>→</kbd> Modul sebelum / berikutnya</div>
@@ -726,16 +727,16 @@ function feed(html,color){
   while(feedList.children.length>4)feedList.lastChild.remove();
 }
 var FEED_POOL=[
-  ['<b>SOP-INSPEKSI</b> dijawab · cache HIT','#22d3ee'],
+  ['<b>PANDUAN-HR</b> dijawab · cache HIT','#22d3ee'],
   ['<b>INV-2026-1144</b> terekstrak · 0,9 dtk','#ff5a1f'],
-  ['<b>APAR-07</b> lolos inspeksi visual','#fb4d6d'],
+  ['<b>PKT-07</b> lolos QC visual','#fb4d6d'],
   ['Draf laporan <b>mingguan</b> diperbarui','#ffb020'],
   ['Akses confidential <b>ditolak</b> · tercatat','#a78bfa'],
-  ['Agen menyelesaikan <b>rekap stok</b>','#60a5fa'],
+  ['Agen menyelesaikan <b>rekap inventaris</b>','#60a5fa'],
   ['Evaluasi batch <b>7/7 lolos</b>','#34d399'],
-  ['<b>APAR-12</b> tekanan perlu dicek','#fb4d6d'],
+  ['<b>PKT-12</b> label perlu diperiksa','#fb4d6d'],
   ['API <b>POST /search</b> · 200 · 812 ms','#2dd4bf'],
-  ['Stok <b>hydrant</b> di bawah ambang · PO disusun','#a3e635'],
+  ['Stok <b>kategori B</b> di bawah ambang · PO disusun','#a3e635'],
   ['API <b>GET /health</b> · semua layanan OK','#2dd4bf']
 ];
 var feedIdx=0;
@@ -781,13 +782,13 @@ var ICONS={
 };
 function icon(k){return '<svg viewBox="0 0 24 24">'+ICONS[k]+'</svg>';}
 var MODULES=[
-  {id:'rag',     label:'Tanya SOP', dock:'SOP',     sub:'RAG · jawaban + sitasi',    color:'#22d3ee', geo:'torus'},
-  {id:'invoice', label:'Invoice',   dock:'Invoice', sub:'Ekstraksi → JSON',          color:'#ff5a1f', geo:'box'},
-  {id:'vision',  label:'Vision',    dock:'Vision',  sub:'Inspeksi APAR via kamera',  color:'#fb4d6d', geo:'knot'},
-  {id:'report',  label:'Laporan',   dock:'Laporan', sub:'Draf dari CSV penjualan',   color:'#ffb020', geo:'cone'},
+  {id:'rag',     label:'Tanya Dokumen', dock:'RAG', sub:'RAG · jawaban + sitasi',    color:'#22d3ee', geo:'torus'},
+  {id:'invoice', label:'Ekstraksi Dokumen', dock:'OCR', sub:'Invoice & dokumen → JSON', color:'#ff5a1f', geo:'box'},
+  {id:'vision',  label:'Vision',    dock:'Vision',  sub:'QC visual via kamera',      color:'#fb4d6d', geo:'knot'},
+  {id:'report',  label:'Laporan',   dock:'Laporan', sub:'Draf dari data operasional',   color:'#ffb020', geo:'cone'},
   {id:'agent',   label:'Agen AI',   dock:'Agen',    sub:'Otomasi alur kerja',        color:'#60a5fa', geo:'dodeca'},
   {id:'api',     label:'API',       dock:'API',     sub:'Playground API',  color:'#2dd4bf', geo:'cyl'},
-  {id:'stock',   label:'Peta Stok', dock:'Stok',    sub:'Gudang · 4 zona',   color:'#a3e635', geo:'prism'},
+  {id:'stock',   label:'Inventaris', dock:'Stok',   sub:'Peta stok · 4 kategori',    color:'#a3e635', geo:'prism'},
   {id:'eval',    label:'Evaluasi',  dock:'Evaluasi',sub:'Akurasi · latensi · biaya', color:'#34d399', geo:'octa'},
   {id:'security',label:'Keamanan',  dock:'Aman',    sub:'RBAC · redaksi PII',        color:'#a78bfa', geo:'icosa'}
 ];
@@ -855,17 +856,18 @@ function spriteTexture(inner,outer){
 })();
 
 var world=new THREE.Group(); scene.add(world);
-function shieldShape(s){
+function hexShape(s){
   var sh=new THREE.Shape();
-  sh.moveTo(0,1.75*s);
-  sh.bezierCurveTo(0.75*s,1.45*s,1.3*s,1.38*s,1.55*s,1.34*s);
-  sh.bezierCurveTo(1.55*s,0.1*s,1.25*s,-1.05*s,0,-1.8*s);
-  sh.bezierCurveTo(-1.25*s,-1.05*s,-1.55*s,0.1*s,-1.55*s,1.34*s);
-  sh.bezierCurveTo(-1.3*s,1.38*s,-0.75*s,1.45*s,0,1.75*s);
+  for(var i=0;i<6;i++){
+    var a=Math.PI/3*i+Math.PI/2;
+    var x=Math.cos(a)*1.72*s, y=Math.sin(a)*1.72*s;
+    if(i===0)sh.moveTo(x,y); else sh.lineTo(x,y);
+  }
+  sh.closePath();
   return sh;
 }
 var shield=new THREE.Mesh(
-  new THREE.ExtrudeGeometry(shieldShape(1),{depth:0.42,bevelEnabled:true,bevelThickness:0.1,bevelSize:0.09,bevelSegments:3,curveSegments:36}),
+  new THREE.ExtrudeGeometry(hexShape(1),{depth:0.42,bevelEnabled:true,bevelThickness:0.1,bevelSize:0.09,bevelSegments:3,curveSegments:36}),
   new THREE.MeshStandardMaterial({color:0x2e3d63,metalness:0.35,roughness:0.42})
 );
 shield.position.z=-0.26; world.add(shield);
@@ -876,7 +878,7 @@ var shieldEdge=new THREE.LineSegments(
 shieldEdge.position.copy(shield.position); world.add(shieldEdge);
 /* inner plate */
 var plate=new THREE.Mesh(
-  new THREE.ExtrudeGeometry(shieldShape(0.72),{depth:0.1,bevelEnabled:true,bevelThickness:0.04,bevelSize:0.04,bevelSegments:2,curveSegments:30}),
+  new THREE.ExtrudeGeometry(hexShape(0.72),{depth:0.1,bevelEnabled:true,bevelThickness:0.04,bevelSize:0.04,bevelSegments:2,curveSegments:30}),
   new THREE.MeshStandardMaterial({color:0x1a2542,metalness:0.6,roughness:0.35,emissive:0xff5a1f,emissiveIntensity:0.07})
 );
 plate.position.set(0,0.05,0.2); world.add(plate);
@@ -1117,30 +1119,30 @@ function download(name,text){
 
 /* ================= builders ================= */
 var KB=[
-  {keys:['apar','inspeksi','cek','servis','tabung','kedaluwarsa'],
-   q:'APAR dicek kapan?',
-   a:'Inspeksi visual tiap bulan, servis menyeluruh tiap 12 bulan. Tabung kedaluwarsa langsung ditarik dari area.',
-   cite:'SOP-INSPEKSI-APAR §2', ms:812},
-  {keys:['kirim','pengiriman','luar kota','armada','ekspedisi','antar'],
-   q:'Kirim ke luar kota?',
-   a:'Unit dikemas kayu, label bahan bertekanan ditempel, dan surat jalan diterbitkan sebelum armada berangkat.',
-   cite:'SOP-PENGIRIMAN §4', ms:764},
-  {keys:['komplain','keluhan','tiket','pelanggan','retur'],
-   q:'Komplain pelanggan?',
-   a:'Dicatat maksimal 1×24 jam, teknisi dijadwalkan, dan pelanggan menerima nomor tiket untuk pelacakan.',
-   cite:'SOP-KOMPLAIN §1', ms:905},
-  {keys:['harga','supplier','diskon','penawaran','quotation'],
-   q:'Harga supplier?',
-   a:'Harga supplier bersifat confidential — hanya supervisor dan admin yang bisa membukanya. Minta akses lewat modul Keamanan.',
+  {keys:['cuti','izin','hr','karyawan','libur','sakit'],
+   q:'Kebijakan cuti?',
+   a:'Cuti tahunan 12 hari, diajukan minimal 7 hari sebelumnya lewat sistem HR dan disetujui atasan langsung.',
+   cite:'PANDUAN-HR §2', ms:812},
+  {keys:['retur','refund','pengembalian','komplain','keluhan','pelanggan'],
+   q:'Retur & refund?',
+   a:'Pengajuan maksimal 14 hari setelah diterima. Dana kembali ke metode pembayaran asal dalam 3–5 hari kerja.',
+   cite:'KEBIJAKAN-LAYANAN §4', ms:764},
+  {keys:['akses','password','akun','login','it','reset','sistem'],
+   q:'Reset akses akun?',
+   a:'Gunakan menu Lupa Kata Sandi, lalu verifikasi dua langkah. Akses sistem baru diminta lewat tiket IT.',
+   cite:'PANDUAN-IT §1', ms:905},
+  {keys:['harga','kontrak','diskon','penawaran','quotation','supplier','pemasok'],
+   q:'Data harga & kontrak?',
+   a:'Data harga dan kontrak bersifat confidential — hanya supervisor dan admin yang bisa membukanya. Minta akses lewat modul Keamanan.',
    cite:'KEBIJAKAN-AKSES §3', ms:688},
-  {keys:['garansi','rusak','klaim'],
-   q:'Garansi unit?',
-   a:'Unit bergaransi 12 bulan sejak serah terima. Klaim wajib menyertakan nomor seri dan foto nameplate.',
-   cite:'SOP-GARANSI §2', ms:731},
-  {keys:['stok','gudang','persediaan','sisa'],
-   q:'Cek stok gudang?',
-   a:'Stok diperbarui tiap malam dari CSV gudang. Di bawah ambang minimum, agen AI otomatis membuat draf purchase order.',
-   cite:'SOP-GUDANG §5', ms:802}
+  {keys:['sla','tiket','prioritas','layanan','respons','gangguan'],
+   q:'SLA tiket layanan?',
+   a:'Tiket prioritas tinggi direspons maksimal 1 jam kerja dan dieskalasi otomatis bila melewati batas.',
+   cite:'SLA-LAYANAN §2', ms:731},
+  {keys:['stok','inventaris','gudang','persediaan','sisa'],
+   q:'Cek stok inventaris?',
+   a:'Stok diperbarui tiap malam dari data inventaris. Di bawah ambang minimum, agen AI otomatis membuat draf pemesanan.',
+   cite:'PANDUAN-INVENTARIS §5', ms:802}
 ];
 
 var BUILDERS={
@@ -1149,7 +1151,7 @@ var BUILDERS={
       '<div class="qchips anim" style="--d:0">'+KB.slice(0,3).map(function(x,i){
         return '<button data-q="'+i+'">'+x.q+'</button>';}).join('')+'</div>'+
       '<form class="askrow anim" style="--d:1" id="askForm">'+
-        '<input id="askInput" type="text" placeholder="Tanya SOP… mis. garansi, stok, harga" autocomplete="off">'+
+        '<input id="askInput" type="text" placeholder="Tanya dokumen… mis. cuti, retur, akses" autocomplete="off">'+
         '<button type="submit">Tanya</button></form>'+
       '<div class="steps anim" style="--d:2"><span>EMBED</span><span>RETRIEVE</span><span>RERANK</span><span>JAWAB</span></div>'+
       '<div class="answer anim" style="--d:3" id="ans">Ketuk pertanyaan atau ketik sendiri…</div>'+
@@ -1198,7 +1200,7 @@ var BUILDERS={
         if(score>bestScore){bestScore=score;best=item;}
       });
       if(best) show(best,'kb'+KB.indexOf(best));
-      else show({a:'Tidak ditemukan di dokumen internal. Pertanyaan diteruskan ke supervisor — sistem tidak mengarang jawaban.',
+      else show({a:'Tidak ditemukan di dokumen yang terindeks. Pertanyaan diteruskan ke tim terkait — sistem tidak mengarang jawaban.',
                  cite:'ESKALASI',ms:640},'esc'+text);
     });
     later(function(){
@@ -1209,9 +1211,9 @@ var BUILDERS={
 
   invoice:function(){
     var INVS=[
-      {no:'INV-2026-1142',vendor:'PT Sumber Api Nusantara',item:'APAR 6 kg × 40',date:'18 Des 2026',total:32745000,status:'OK',conf:'99,2%'},
-      {no:'INV-2026-1143',vendor:'CV Baja Perkasa',item:'Selang hydrant 2,5" × 25',date:'19 Des 2026',total:19369500,status:'OK',conf:'98,7%'},
-      {no:'INV-2026-1144',vendor:'PT Mitra Safetyindo',item:'Smoke detector × 120',date:'21 Des 2026',total:0,status:'REVIEW',conf:'71,4%'}
+      {no:'INV-2026-1142',vendor:'PT Nusantara Digital',item:'Layanan cloud × 12 bulan',date:'18 Des 2026',total:32745000,status:'OK',conf:'99,2%'},
+      {no:'INV-2026-1143',vendor:'PT Logistik Prima',item:'Pengiriman & distribusi × 25',date:'19 Des 2026',total:19369500,status:'OK',conf:'98,7%'},
+      {no:'INV-2026-1144',vendor:'PT Solusi Data Indonesia',item:'Lisensi perangkat lunak × 120',date:'21 Des 2026',total:0,status:'REVIEW',conf:'71,4%'}
     ];
     var idx=0;
     pBody.innerHTML=
@@ -1223,9 +1225,9 @@ var BUILDERS={
         '<div class="row total"><span>Total</span><b id="iTotal">Rp 0</b></div>'+
       '</div>'+
       '<div class="pager anim" style="--d:1">'+
-        '<button id="iPrev" aria-label="Invoice sebelumnya">‹</button>'+
+        '<button id="iPrev" aria-label="Dokumen sebelumnya">‹</button>'+
         '<div class="dots">'+INVS.map(function(){return '<i></i>';}).join('')+'</div>'+
-        '<button id="iNext" aria-label="Invoice berikutnya">›</button>'+
+        '<button id="iNext" aria-label="Dokumen berikutnya">›</button>'+
       '</div>'+
       '<div class="meta anim" style="--d:2" id="iMeta"></div>'+
       '<div class="btnrow anim" style="--d:3">'+
@@ -1257,7 +1259,7 @@ var BUILDERS={
             ? '<span class="tag">Status <b>terekstrak ✓</b></span>'
             : '<span class="tag">Status <b>human review</b></span><span class="tag">Total tidak ditebak</span>');
         pBody.querySelector('#reviewRow').hidden=d.status!=='REVIEW';
-        if(d.status==='REVIEW'){toast('Invoice ambigu → antrean human review','#ffb020');chime(false);}
+        if(d.status==='REVIEW'){toast('Dokumen ambigu → antrean human review','#ffb020');chime(false);}
         else feed('<b>'+d.no+'</b> terekstrak · '+d.conf,'#ff5a1f');
       },scanIt?620:60);
     }
@@ -1286,41 +1288,46 @@ var BUILDERS={
 
   vision:function(){
     var UNITS=[
-      {id:'APAR-07 · Gudang A',verdict:'LAYAK PAKAI',ok:true,code:'tekanan normal · segel utuh',
+      {id:'PKT-07 · Area QC',verdict:'LAYAK KIRIM',ok:true,code:'label valid · segel utuh',
        boxes:[
-         {x:38,y:23,w:26,h:18,label:'gauge · hijau 97%',c:'#34d399'},
-         {x:31,y:50,w:40,h:32,label:'label inspeksi · Des 2026',c:'#34d399'},
-         {x:44,y:12,w:15,h:11,label:'segel pin ✓',c:'#22d3ee'}]},
-      {id:'APAR-12 · Lantai 2',verdict:'PERLU SERVIS',ok:false,code:'tekanan rendah · jadwalkan teknisi',
+         {x:36,y:54,w:30,h:17,label:'barcode terbaca 97%',c:'#34d399'},
+         {x:28,y:42,w:44,h:32,label:'label pengiriman · valid',c:'#34d399'},
+         {x:42,y:22,w:24,h:13,label:'segel kemasan ✓',c:'#22d3ee'}]},
+      {id:'PKT-12 · Area Sortir',verdict:'PERLU CEK',ok:false,code:'label rusak · periksa ulang',
        boxes:[
-         {x:38,y:23,w:26,h:18,label:'gauge · merah 91%',c:'#fb4d6d'},
-         {x:31,y:50,w:40,h:32,label:'label inspeksi · kedaluwarsa',c:'#ffb020'},
-         {x:44,y:12,w:15,h:11,label:'segel pin ✓',c:'#22d3ee'}]}
+         {x:36,y:54,w:30,h:17,label:'barcode buram 91%',c:'#fb4d6d'},
+         {x:28,y:42,w:44,h:32,label:'label pengiriman · sobek',c:'#ffb020'},
+         {x:42,y:22,w:24,h:13,label:'segel kemasan ✓',c:'#22d3ee'}]}
     ];
     var idx=0;
-    var aparSvg='<svg class="apar" viewBox="0 0 120 210" aria-hidden="true">'+
-      '<rect x="52" y="6" width="16" height="14" rx="3" fill="#3a4767"/>'+
-      '<path d="M60 20 C60 34 34 40 30 62 L30 188 a10 10 0 0 0 10 10 h40 a10 10 0 0 0 10-10 L90 62 C86 40 60 34 60 20z" fill="#c62f1b"/>'+
-      '<path d="M30 62 C34 40 60 34 60 20 C60 34 86 40 90 62 L90 74 L30 74z" fill="#e0442a"/>'+
-      '<circle cx="60" cy="52" r="13" fill="#eef2f8"/><circle cx="60" cy="52" r="10.5" fill="none" stroke="#8b96ab" stroke-width="1.4"/>'+
-      '<path id="needle" d="M60 52 L67 45" stroke="#c62f1b" stroke-width="2.4" stroke-linecap="round"/>'+
-      '<rect x="40" y="96" width="40" height="58" rx="4" fill="#f4f6fb"/>'+
-      '<rect x="45" y="104" width="30" height="5" rx="2" fill="#c62f1b"/>'+
-      '<rect x="45" y="114" width="30" height="3.4" rx="1.7" fill="#aab4c8"/>'+
-      '<rect x="45" y="122" width="24" height="3.4" rx="1.7" fill="#aab4c8"/>'+
-      '<rect x="45" y="132" width="30" height="12" rx="2" fill="#34d399" id="labelOk"/>'+
-      '<path d="M68 14 C92 20 100 44 96 74" fill="none" stroke="#222b42" stroke-width="6" stroke-linecap="round"/>'+
+    var packageSvg='<svg class="subject" viewBox="0 0 160 210" aria-hidden="true">'+
+      '<polygon points="30,62 54,40 138,40 114,62" fill="#d29a5b"/>'+
+      '<polygon points="114,62 138,40 138,166 114,188" fill="#8a5a33"/>'+
+      '<rect x="30" y="62" width="84" height="126" fill="#b7793f"/>'+
+      '<polygon points="66,62 78,62 102,40 90,40" fill="#e8c48f" opacity="0.9"/>'+
+      '<rect x="66" y="62" width="12" height="126" fill="#e8c48f" opacity="0.9"/>'+
+      '<rect x="44" y="92" width="56" height="54" rx="4" fill="#f4f6fb"/>'+
+      '<rect x="50" y="100" width="34" height="5" rx="2" fill="#b7793f"/>'+
+      '<rect x="50" y="109" width="44" height="3.4" rx="1.7" fill="#aab4c8"/>'+
+      '<g fill="#222b42"><rect x="50" y="120" width="3" height="16"/><rect x="55" y="120" width="1.6" height="16"/>'+
+      '<rect x="59" y="120" width="2.6" height="16"/><rect x="64" y="120" width="1.6" height="16"/>'+
+      '<rect x="68" y="120" width="4" height="16"/><rect x="74" y="120" width="1.6" height="16"/>'+
+      '<rect x="78" y="120" width="2.6" height="16"/><rect x="83" y="120" width="3" height="16"/>'+
+      '<rect x="88" y="120" width="1.6" height="16"/><rect x="92" y="120" width="2.6" height="16"/></g>'+
+      '<rect x="44" y="154" width="56" height="10" rx="2" fill="#34d399" id="labelOk"/>'+
+      '<circle cx="98" cy="78" r="9" fill="none" stroke="#f4f6fb" stroke-width="2" opacity="0.75"/>'+
+      '<path d="M94 78l3 3 5-6" fill="none" stroke="#f4f6fb" stroke-width="2" stroke-linecap="round" opacity="0.85"/>'+
       '</svg>';
     pBody.innerHTML=
       '<div class="cam anim" style="--d:0" id="cam"><div class="grid"></div>'+
         '<div class="rec"><i></i>REC</div><div class="unit" id="camUnit"></div>'+
-        aparSvg+'<div class="sweep"></div><div id="boxes"></div>'+
+        packageSvg+'<div class="sweep"></div><div id="boxes"></div>'+
       '</div>'+
       '<div class="verdict anim" style="--d:1" id="verdict"><span class="sdot"></span>'+
-        '<span id="verdictText">Memindai unit…</span><code id="verdictCode"></code></div>'+
+        '<span id="verdictText">Memindai paket…</span><code id="verdictCode"></code></div>'+
       '<div class="btnrow anim" style="--d:2">'+
         '<button class="bigbtn" id="rescanV">PINDAI ULANG</button>'+
-        '<button class="ghostbtn" id="nextUnit">Unit berikutnya ›</button>'+
+        '<button class="ghostbtn" id="nextUnit">Paket berikutnya ›</button>'+
       '</div>'+
       '<div class="btnrow anim" style="--d:3">'+
         '<button class="ghostbtn" id="thermalBtn">Mode termal</button>'+
@@ -1331,13 +1338,12 @@ var BUILDERS={
       var u=UNITS[idx];
       pBody.querySelector('#camUnit').textContent=u.id;
       verdict.className='verdict anim';
-      pBody.querySelector('#verdictText').textContent='Memindai unit…';
+      pBody.querySelector('#verdictText').textContent='Memindai paket…';
       pBody.querySelector('#verdictCode').textContent='';
       boxes.innerHTML=u.boxes.map(function(b){
         return '<div class="bbox" style="left:'+b.x+'%;top:'+b.y+'%;width:'+b.w+'%;height:'+b.h+'%;--bc:'+b.c+'"><span>'+b.label+'</span></div>';
       }).join('');
-      var needle=cam.querySelector('#needle'), label=cam.querySelector('#labelOk');
-      if(needle)needle.setAttribute('d',u.ok?'M60 52 L67 45':'M60 52 L52 44');
+      var label=cam.querySelector('#labelOk');
       if(label)label.setAttribute('fill',u.ok?'#34d399':'#ffb020');
       cam.classList.remove('scanning'); void cam.offsetWidth; cam.classList.add('scanning');
       blip(980,0.1,'triangle');
@@ -1351,8 +1357,8 @@ var BUILDERS={
         chime(u.ok);
         if(u.ok){dockBtns.vision.classList.remove('alert');}
         else dockBtns.vision.classList.add('alert');
-        feed('<b>'+u.id.split(' ·')[0]+'</b> '+(u.ok?'lolos inspeksi visual':'tekanan perlu dicek'),'#fb4d6d');
-        if(!u.ok)toast(u.id+' — perlu servis','#fb4d6d');
+        feed('<b>'+u.id.split(' ·')[0]+'</b> '+(u.ok?'lolos QC visual':'label perlu diperiksa'),'#fb4d6d');
+        if(!u.ok)toast(u.id+' — perlu dicek ulang','#fb4d6d');
       },420+u.boxes.length*380+250);
     }
     pBody.querySelector('#rescanV').addEventListener('click',scan);
@@ -1369,16 +1375,16 @@ var BUILDERS={
 
   report:function(){
     var DATA={
-      mingguan:{vals:[42,58,51,73,66,88,79],labels:['Sen','Sel','Rab','Kam','Jum','Sab','Min'],total:'Rp 457 jt'},
-      bulanan:{vals:[38,52,47,64,59,81,74,92],labels:['Mg1','Mg2','Mg3','Mg4','Mg5','Mg6','Mg7','Mg8'],total:'Rp 1,84 M'}
+      mingguan:{vals:[42,58,51,73,66,88,79],labels:['Sen','Sel','Rab','Kam','Jum','Sab','Min'],total:'457 aktivitas'},
+      bulanan:{vals:[38,52,47,64,59,81,74,92],labels:['Mg1','Mg2','Mg3','Mg4','Mg5','Mg6','Mg7','Mg8'],total:'507 aktivitas'}
     };
     var mode='mingguan', approved=false;
     pBody.innerHTML=
       '<div class="seg anim" style="--d:0" id="repSeg">'+
         '<button data-m="mingguan" class="on">Mingguan</button><button data-m="bulanan">Bulanan</button></div>'+
       '<div class="bars anim" style="--d:1" id="repBars"></div>'+
-      '<div class="meta anim" style="--d:2"><span class="tag">Total penjualan <b id="repTotal"></b></span>'+
-        '<span class="tag">Sumber <b>CSV penjualan</b></span></div>'+
+      '<div class="meta anim" style="--d:2"><span class="tag">Total aktivitas <b id="repTotal"></b></span>'+
+        '<span class="tag">Sumber <b>data operasional</b></span></div>'+
       '<div class="status anim" style="--d:3" id="repStatus"><span class="sdot"></span>'+
         '<span id="repText">Draf siap — menunggu review</span><code>draft_pending_review</code></div>'+
       '<div class="btnrow anim" style="--d:4">'+
@@ -1419,9 +1425,9 @@ var BUILDERS={
     pBody.querySelector('#dlReport').addEventListener('click',function(){
       var d=DATA[mode];
       var lines=['LAPORAN OPERASIONAL — '+mode.toUpperCase(),'Status: '+(approved?'approved':'draft_pending_review'),
-        'Total penjualan: '+d.total,'','Rincian:'];
-      d.vals.forEach(function(v,i){lines.push('  '+d.labels[i]+': '+v+' unit');});
-      lines.push('','Dibuat otomatis oleh Endlessafe AI Ops (demo).');
+        'Total aktivitas: '+d.total,'','Rincian:'];
+      d.vals.forEach(function(v,i){lines.push('  '+d.labels[i]+': '+v+' aktivitas');});
+      lines.push('','Dibuat otomatis oleh AI Ops Universal (demo).');
       download('laporan-'+mode+'.txt',lines.join('\n'));
       toast('Draf laporan diunduh','#ffb020');
     });
@@ -1430,18 +1436,18 @@ var BUILDERS={
 
   agent:function(){
     var TASKS={
-      rekap:{label:'Rekap stok gudang',steps:[
-        ['Baca CSV gudang','stok.csv · 1.284 baris'],
+      rekap:{label:'Rekap inventaris',steps:[
+        ['Baca data inventaris','inventaris.csv · 1.284 baris'],
         ['Deteksi stok menipis','7 item di bawah ambang'],
-        ['Susun draf purchase order','PO-2026-091 · 3 supplier'],
+        ['Susun draf pemesanan','PO-2026-091 · 3 pemasok'],
         ['Kirim ke supervisor','menunggu persetujuan manusia']]},
       followup:{label:'Follow-up komplain',steps:[
         ['Ambil tiket terbuka','12 tiket · 3 prioritas tinggi'],
-        ['Kelompokkan per teknisi','4 teknisi · wilayah Bintaro'],
+        ['Kelompokkan per tim','4 tim · berdasarkan kategori'],
         ['Tulis draf balasan pelanggan','nada sopan · nomor tiket terlampir'],
         ['Antrekan untuk review','tidak terkirim otomatis']]},
       audit:{label:'Audit dokumen',steps:[
-        ['Pindai folder SOP','46 dokumen'],
+        ['Pindai folder dokumen','46 dokumen'],
         ['Cek tanggal revisi','2 dokumen > 12 bulan'],
         ['Redaksi PII terdeteksi','9 temuan · NIK & nomor HP'],
         ['Laporan audit siap','audit-2026-12.pdf']]}
@@ -1505,13 +1511,13 @@ var BUILDERS={
 
   eval:function(){
     var TESTS=[
-      ['Ekstraksi invoice jelas','2/2 · 100%'],
-      ['Invoice ambigu → review','1/1 · tidak ditebak'],
-      ['Jawaban SOP + sitasi','3/3 · sumber tepat'],
+      ['Ekstraksi dokumen jelas','2/2 · 100%'],
+      ['Dokumen ambigu → review','1/1 · tidak ditebak'],
+      ['Jawaban RAG + sitasi','3/3 · sumber tepat'],
       ['Dokumen confidential ditolak','staff · tercatat'],
       ['Redaksi PII sebelum LLM','NIK · HP · email'],
       ['Cache jawaban berulang','HIT · 4 ms'],
-      ['Draf laporan dari CSV','draft_pending_review']
+      ['Draf laporan dari data','draft_pending_review']
     ];
     pBody.innerHTML=
       '<div class="gauges anim" style="--d:0">'+
@@ -1584,19 +1590,19 @@ var BUILDERS={
     var EPS=[
       {m:'GET',path:'/health',desc:'cek layanan',ms:38,status:'200 OK',
        body:{status:'ok',layanan:['rag','vision','invoice','agent'],versi:'2.4.1'},
-       curl:"curl https://api.endlessafe.id/health"},
-      {m:'POST',path:'/search',desc:'tanya SOP (RAG)',ms:812,status:'200 OK',
-       body:{jawaban:'Inspeksi visual tiap bulan…',sumber:'SOP-INSPEKSI-APAR §2',cache:'MISS',keyakinan:0.94},
-       curl:"curl -X POST https://api.endlessafe.id/search -d '{\"q\":\"APAR dicek kapan?\"}'"},
+       curl:"curl https://api.aiops.example/health"},
+      {m:'POST',path:'/search',desc:'tanya dokumen (RAG)',ms:812,status:'200 OK',
+       body:{jawaban:'Cuti tahunan 12 hari…',sumber:'PANDUAN-HR §2',cache:'MISS',keyakinan:0.94},
+       curl:"curl -X POST https://api.aiops.example/search -d '{\"q\":\"Kebijakan cuti?\"}'"},
       {m:'POST',path:'/extract',desc:'invoice → JSON',ms:934,status:'200 OK',
-       body:{nomor:'INV-2026-1142',vendor:'PT Sumber Api Nusantara',total:32745000,status:'extracted'},
-       curl:"curl -X POST https://api.endlessafe.id/extract -F file=@invoice.pdf"},
-      {m:'GET',path:'/stock?zone=B',desc:'stok hydrant',ms:121,status:'200 OK',
-       body:{zona:'B · Hydrant',unit:46,ambang_minimum:60,status:'menipis',saran:'buat draf PO'},
-       curl:"curl 'https://api.endlessafe.id/stock?zone=B'"},
-      {m:'POST',path:'/inspect',desc:'foto APAR (vision)',ms:1105,status:'200 OK',
-       body:{unit:'APAR-07',verdict:'LAYAK PAKAI',gauge:'hijau',keyakinan:0.97},
-       curl:"curl -X POST https://api.endlessafe.id/inspect -F foto=@apar-07.jpg"}
+       body:{nomor:'INV-2026-1142',vendor:'PT Nusantara Digital',total:32745000,status:'extracted'},
+       curl:"curl -X POST https://api.aiops.example/extract -F file=@invoice.pdf"},
+      {m:'GET',path:'/stock?zone=B',desc:'stok kategori B',ms:121,status:'200 OK',
+       body:{zona:'B · Perlengkapan',unit:46,ambang_minimum:60,status:'menipis',saran:'buat draf PO'},
+       curl:"curl 'https://api.aiops.example/stock?zone=B'"},
+      {m:'POST',path:'/inspect',desc:'foto produk (vision)',ms:1105,status:'200 OK',
+       body:{unit:'PKT-07',verdict:'LAYAK KIRIM',label:'valid',keyakinan:0.97},
+       curl:"curl -X POST https://api.aiops.example/inspect -F foto=@paket-07.jpg"}
     ];
     var reqCount=0, currentEp=EPS[0];
     pBody.innerHTML=
@@ -1650,10 +1656,10 @@ var BUILDERS={
 
   stock:function(){
     var ZONES=[
-      {id:'A',name:'APAR 6 kg',unit:128,pct:82,color:'#34d399',note:'aman · 3 minggu'},
-      {id:'B',name:'Hydrant & selang',unit:46,pct:38,color:'#fb4d6d',note:'di bawah ambang'},
-      {id:'C',name:'Smoke detector',unit:312,pct:91,color:'#34d399',note:'aman · proyek hotel'},
-      {id:'D',name:'Safety gear',unit:87,pct:57,color:'#ffb020',note:'pantau · helm menipis'}
+      {id:'A',name:'Elektronik',unit:128,pct:82,color:'#34d399',note:'aman · 3 minggu'},
+      {id:'B',name:'Perlengkapan',unit:46,pct:38,color:'#fb4d6d',note:'di bawah ambang'},
+      {id:'C',name:'Kemasan',unit:312,pct:91,color:'#34d399',note:'aman · kebutuhan rutin'},
+      {id:'D',name:'Sparepart',unit:87,pct:57,color:'#ffb020',note:'pantau · komponen menipis'}
     ];
     var sel=ZONES[1];
     pBody.innerHTML=
@@ -1666,7 +1672,7 @@ var BUILDERS={
       '<div class="status anim" style="--d:1" id="stockStatus"><span class="sdot"></span>'+
         '<span id="stockText"></span><code id="stockCode"></code></div>'+
       '<div class="meta anim" style="--d:2"><span class="tag">Nilai stok <b id="stockValue">Rp 0</b></span>'+
-        '<span class="tag">Sumber <b>CSV gudang · semalam</b></span></div>'+
+        '<span class="tag">Sumber <b>data inventaris · semalam</b></span></div>'+
       '<div class="btnrow anim" style="--d:3">'+
         '<button class="bigbtn" id="makePO">BUAT DRAF PO</button>'+
         '<button class="ghostbtn" id="dlStock">Unduh rekap</button>'+
@@ -1702,10 +1708,10 @@ var BUILDERS={
       if(sel.id==='B')dockBtns.stock.classList.remove('alert');
     });
     pBody.querySelector('#dlStock').addEventListener('click',function(){
-      var lines=['REKAP STOK GUDANG — Endlessafe AI Ops (demo)',''];
+      var lines=['REKAP INVENTARIS — AI Ops Universal (demo)',''];
       ZONES.forEach(function(z){lines.push('Zona '+z.id+' · '+z.name+': '+z.unit+' unit ('+z.pct+'%) — '+z.note);});
-      download('rekap-stok.txt',lines.join('\n'));
-      toast('Rekap stok diunduh','#a3e635');
+      download('rekap-inventaris.txt',lines.join('\n'));
+      toast('Rekap inventaris diunduh','#a3e635');
     });
   },
 
@@ -1717,10 +1723,10 @@ var BUILDERS={
       '</div>'+
       '<button class="doc anim" style="--d:1" id="docPub"><span class="ic">'+
         '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/></svg></span>'+
-        '<span><b>SOP Inspeksi APAR</b><small>Publik internal · ketuk untuk buka</small></span><span class="st">TERBUKA</span></button>'+
+        '<span><b>Panduan Operasional</b><small>Publik internal · ketuk untuk buka</small></span><span class="st">TERBUKA</span></button>'+
       '<button class="doc anim" style="--d:2" id="docConf"><span class="ic">'+
         '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>'+
-        '<span><b>Harga Supplier 2026</b><small>Confidential · ketuk untuk coba buka</small></span><span class="st" id="confSt">TERKUNCI</span></button>'+
+        '<span><b>Data Finansial &amp; Kontrak</b><small>Confidential · ketuk untuk coba buka</small></span><span class="st" id="confSt">TERKUNCI</span></button>'+
       '<div class="pii anim" style="--d:3" id="pii">NIK <span class="mask">3273••••••••••01</span> · HP <span class="mask">0812••••7788</span><br>PII teredaksi otomatis sebelum ke LLM.</div>'+
       '<div class="audit anim" style="--d:4" id="audit"></div>'+
       '<div class="btnrow anim" style="--d:5"><button class="ghostbtn" id="revealPii">Tampilkan PII (admin)</button></div>';
@@ -1747,7 +1753,7 @@ var BUILDERS={
       b.addEventListener('click',function(){setRole(b.dataset.r,true);});
     });
     pub.addEventListener('click',function(){
-      toast('SOP Inspeksi APAR dibuka','#34d399');chime(true);
+      toast('Panduan Operasional dibuka','#34d399');chime(true);
     });
     conf.addEventListener('click',function(){
       if(role==='staff'){
@@ -1755,7 +1761,7 @@ var BUILDERS={
         toast('Akses ditolak — tercatat di audit log','#fb4d6d');chime(false);
         feed('Akses confidential <b>ditolak</b> · tercatat','#a78bfa');
       }else{
-        toast('Harga Supplier 2026 dibuka sebagai '+role,'#a78bfa');chime(true);
+        toast('Data Finansial & Kontrak dibuka sebagai '+role,'#a78bfa');chime(true);
       }
     });
     pBody.querySelector('#revealPii').addEventListener('click',function(){
@@ -1864,7 +1870,7 @@ btnTour.addEventListener('click',function(){tourOn?stopTour():startTour();blip(7
 
 /* ================= theme ================= */
 var THEMES=[
-  {name:'Ember',accent:0xff5a1f,core:0xff4400,edge:0xff7a3c,shell:0xffb020,body:null},
+  {name:'Core',accent:0xff5a1f,core:0xff4400,edge:0xff7a3c,shell:0xffb020,body:null},
   {name:'Ocean',accent:0x0ea5e9,core:0x0284c7,edge:0x38bdf8,shell:0x22d3ee,body:'ocean'},
   {name:'Violet',accent:0x8b5cf6,core:0x7c3aed,edge:0xa78bfa,shell:0xf472b6,body:'violet'},
   {name:'Emerald',accent:0x10b981,core:0x059669,edge:0x34d399,shell:0xa3e635,body:'emerald'}
@@ -1919,7 +1925,7 @@ function snapshot(){
     renderer.render(scene,camera);
     var a=document.createElement('a');
     a.href=canvas.toDataURL('image/png');
-    a.download='endlessafe-ai-ops.png';
+    a.download='ai-ops-universal.png';
     document.body.appendChild(a);a.click();a.remove();
     toast('Snapshot 3D diunduh','#22d3ee');chime(true);
   }catch(e){toast('Snapshot gagal di perangkat ini','#fb4d6d');}
@@ -1981,7 +1987,7 @@ var ACTIONS=MODULES.map(function(m){
           run:function(){select(m.id);}};
 }).concat([
   {label:'Tur otomatis semua modul',hint:'4,6 dtk / modul',color:'#ffb020',icon:'agent',run:startTour},
-  {label:'Ganti tema warna',hint:'Ember · Ocean · Violet · Emerald',color:'#f472b6',icon:'eval',
+  {label:'Ganti tema warna',hint:'Core · Ocean · Violet · Emerald',color:'#f472b6',icon:'eval',
    run:function(){applyTheme(themeIdx+1,true);}},
   {label:'Atur ulang kamera',hint:'sudut awal',color:'#22d3ee',icon:'vision',run:resetCamera},
   {label:'Putar otomatis kamera',hint:'on / off',color:'#60a5fa',icon:'report',
@@ -2093,6 +2099,20 @@ function tickClock(){
     .map(function(v){return String(v).padStart(2,'0');}).join(':');
 }
 tickClock(); setInterval(tickClock,1000);
+var industryEl=document.getElementById('industryTag');
+var INDUSTRIES=['UNTUK RETAIL','UNTUK LOGISTIK','UNTUK MANUFAKTUR','UNTUK KESEHATAN',
+  'UNTUK KEUANGAN','UNTUK PENDIDIKAN','UNTUK SEMUA INDUSTRI'];
+var indIdx=INDUSTRIES.length-1;
+if(!reduced&&industryEl){
+  setInterval(function(){
+    industryEl.classList.add('swap');
+    setTimeout(function(){
+      indIdx=(indIdx+1)%INDUSTRIES.length;
+      industryEl.textContent=INDUSTRIES[indIdx];
+      industryEl.classList.remove('swap');
+    },360);
+  },2800);
+}
 var latEl=document.getElementById('lat');
 latEl.textContent='842 ms';
 setInterval(function(){
