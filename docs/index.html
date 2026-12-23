@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Endlessafe AI Ops — Live Demo</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#070b12;--panel:#0e1622;--line:#1e2c3f;--txt:#e8f0f8;--mut:#8fa3b8;--acc:#ff7a1a;--acc2:#2dd4bf;--red:#ff5d5d;--grn:#3ddc84}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+  canvas#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+  header,main,footer{position:relative;z-index:1}
+  header{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:18px}
+  .badge{border:1px solid var(--line);border-radius:99px;padding:6px 14px;color:var(--mut);font-size:13px;letter-spacing:.12em;text-transform:uppercase;animation:fadeDown .8s ease both}
+  h1{font-size:clamp(38px,7vw,72px);line-height:1.02;letter-spacing:-.02em;animation:fadeUp .9s .1s ease both}
+  h1 span{background:linear-gradient(90deg,var(--acc),#ffb347,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  p.sub{color:var(--mut);max-width:560px;font-size:17px;line-height:1.6;animation:fadeUp .9s .25s ease both}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;animation:fadeUp .9s .4s ease both}
+  a.btn{padding:13px 24px;border-radius:99px;text-decoration:none;font-weight:650;font-size:15px;transition:transform .2s,box-shadow .2s}
+  a.btn:hover{transform:translateY(-2px)}
+  .btn-a{background:var(--acc);color:#1a0d00;box-shadow:0 8px 30px rgba(255,122,26,.35)}
+  .btn-b{border:1px solid var(--line);color:var(--txt);background:rgba(255,255,255,.03)}
+  /* orbiting shield */
+  .orbit{width:min(300px,70vw);height:min(300px,70vw);position:relative;margin:8px auto 0;animation:fadeUp 1s .2s ease both}
+  .core{position:absolute;inset:22%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd9a0,var(--acc) 45%,#7a2d00 100%);display:flex;align-items:center;justify-content:center;font-size:64px;box-shadow:0 0 60px rgba(255,122,26,.55),0 0 120px rgba(255,122,26,.25);animation:pulse 3s ease-in-out infinite}
+  .ring{position:absolute;border:1px dashed rgba(255,255,255,.18);border-radius:50%;animation:spin 22s linear infinite}
+  .ring.r1{inset:6%}.ring.r2{inset:0;animation-duration:34s;animation-direction:reverse}
+  .sat{position:absolute;width:52px;height:52px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+  .s1{top:0;left:42%}.s2{right:-2%;top:38%}.s3{bottom:4%;left:12%}.s4{left:-2%;top:38%}
+  .scroll{color:var(--mut);font-size:13px;letter-spacing:.2em;text-transform:uppercase;animation:bob 2s ease-in-out infinite}
+  main{max-width:1020px;margin:0 auto;padding:0 20px 80px}
+  section{margin-top:72px}
+  h2{font-size:clamp(24px,4vw,34px);margin-bottom:6px}
+  .kicker{color:var(--acc2);font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px}
+  .hint{color:var(--mut);margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:18px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;transition:transform .25s,border-color .25s}
+  .stat:hover{transform:translateY(-4px);border-color:var(--acc)}
+  .stat b{font-size:30px;display:block}
+  .stat span{color:var(--mut);font-size:13px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:14px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--txt);border-radius:99px;padding:9px 15px;font-size:14px;cursor:pointer;transition:.2s}
+  .chip:hover{border-color:var(--acc2);transform:translateY(-2px)}
+  .chip.on{background:var(--acc2);color:#04231d;border-color:var(--acc2);font-weight:650}
+  .answer{margin-top:16px;min-height:64px;line-height:1.65;font-size:16px}
+  .answer .cite{color:var(--acc2);font-size:13px}
+  .bar{height:8px;background:#16222f;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:99px;transition:width 1s ease}
+  .inv{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:#0a111c;border:1px solid var(--line);border-radius:12px;padding:14px;white-space:pre-wrap;color:#c8d8e8;line-height:1.6}
+  .kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:15px;margin-top:14px}
+  .kv dt{color:var(--mut)}.kv dd{font-weight:600}
+  .ok{color:var(--grn)}.warn{color:var(--acc)}.bad{color:var(--red)}
+  .role{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .doc{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px;display:flex;justify-content:space-between;gap:10px;align-items:center;transition:.25s}
+  .doc.denied{opacity:.45}
+  .pill{font-size:12px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+  .pill.yes{color:var(--grn);border-color:var(--grn)}.pill.no{color:var(--red);border-color:var(--red)}
+  footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;color:var(--mut);font-size:14px;line-height:1.7}
+  footer a{color:var(--acc2)}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulse{0%,100%{box-shadow:0 0 60px rgba(255,122,26,.55),0 0 120px rgba(255,122,26,.25)}50%{box-shadow:0 0 90px rgba(255,122,26,.8),0 0 160px rgba(45,212,191,.3)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  @keyframes fadeDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<header>
+  <div class="badge">Prototipe · PT Endlessafe Sinergi Safetindo</div>
+  <div class="orbit" aria-hidden="true">
+    <div class="ring r1"></div><div class="ring r2"></div>
+    <div class="core">🛡️</div>
+    <div class="sat s1">📄</div><div class="sat s2">🧾</div><div class="sat s3">📊</div><div class="sat s4">🔒</div>
+  </div>
+  <h1>Endlessafe<br><span>AI Ops</span></h1>
+  <p class="sub">Asisten AI internal untuk distributor fire protection &amp; safety equipment. Cari SOP, ekstrak invoice, draf laporan — semua dengan human review.</p>
+  <div class="cta">
+    <a class="btn btn-a" href="#demo">▶ Coba demo</a>
+    <a class="btn btn-b" href="https://github.com/soshixos/endlessafe-ai-ops">GitHub ↗</a>
+  </div>
+  <div class="scroll">↓ scroll</div>
+</header>
+<main>
+  <section class="reveal">
+    <div class="kicker">Hasil run nyata</div>
+    <h2>Angka, bukan janji.</h2>
+    <div class="grid">
+      <div class="stat"><b data-count="100">0</b><span>% akurasi ekstraksi sample (2/2)</span></div>
+      <div class="stat"><b data-count="3">0</b><span>invoice diproses per run</span></div>
+      <div class="stat"><b data-count="1">0</b><span>invoice ambigu → human review</span></div>
+      <div class="stat"><b data-count="7">0</b><span>test otomatis lolos</span></div>
+    </div>
+  </section>
+
+  <section class="reveal" id="demo">
+    <div class="kicker">01 · Tanya SOP</div>
+    <h2>Tanya dokumen internal.</h2>
+    <p class="hint">Pencet pertanyaan — jawaban muncul dengan sitasi, seperti RAG di prototipe Python-nya.</p>
+    <div class="chips" id="qchips"></div>
+    <div class="panel"><div class="answer" id="answer">Pilih pertanyaan di atas.</div></div>
+  </section>
+
+  <section class="reveal">
+    <div class="kicker">02 · Ekstraksi invoice</div>
+    <h2>Invoice → JSON terstruktur.</h2>
+    <p class="hint">Pencet invoice — totalnya menghitung naik, dan yang ambigu masuk antrean review, bukan ditebak.</p>
+    <div class="chips">
+      <button class="chip" data-inv="1">INV-2026-1142 · APAR</button>
+      <button class="chip" data-inv="2">INV-2026-1143 · Helm</button>
+      <button class="chip" data-inv="3">INV-2026-11?? · buram</button>
+    </div>
+    <div class="panel">
+      <div class="inv" id="invraw">Pilih invoice di atas.</div>
+      <dl class="kv" id="invout" style="display:none">
+        <dt>Nomor</dt><dd id="o-nomor">—</dd>
+        <dt>Vendor</dt><dd id="o-vendor">—</dd>
+        <dt>Total</dt><dd id="o-total">Rp 0</dd>
+        <dt>Confidence</dt><dd id="o-conf">—</dd>
+        <dt>Status</dt><dd id="o-status">—</dd>
+      </dl>
+      <div class="bar"><i id="confbar"></i></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="kicker">03 · Keamanan data</div>
+    <h2>Yang rahasia, tetap rahasia.</h2>
+    <p class="hint">Ganti peran — staf tidak bisa buka dokumen confidential, supervisor bisa.</p>
+    <div class="panel">
+      <div class="role">
+        <span style="color:var(--mut)">Peran:</span>
+        <button class="chip on" data-role="staff">Staff</button>
+        <button class="chip" data-role="supervisor">Supervisor</button>
+        <button class="chip" data-role="admin">Admin</button>
+      </div>
+      <div id="docs"></div>
+      <p class="hint" style="margin-top:14px">PII (NIK, no HP, email) selalu diredaksi di output. Contoh: <span id="pii">Budi — NIK 3273010101900001, HP 081234567890</span></p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="kicker">04 · Draf laporan</div>
+    <h2>Laporan selalu draf.</h2>
+    <p class="hint">Draf dibuat dari data penjualan — statusnya selalu menunggu review manusia.</p>
+    <div class="panel">
+      <b>Draf Laporan Operasional — Desember 2026</b>
+      <p style="color:var(--mut);line-height:1.65;margin-top:8px">Total penjualan sample Rp 61.500.000. Kategori APAR menyumbang porsi terbesar. Draf ini wajib direview manusia sebelum dipakai untuk keputusan.</p>
+      <p style="margin-top:12px"><span class="pill warn">● DRAFT — PENDING REVIEW</span></p>
+    </div>
+  </section>
+</main>
+<footer>
+  Prototipe belajar — Desember 2026, oleh <b style="color:var(--txt)">Yuni Agung Saputra</b>.<br>
+  Bukan pengalaman kerja, bukan sistem produksi, bukan data nyata.<br>
+  Kode lengkap: <a href="https://github.com/soshixos/endlessafe-ai-ops">github.com/soshixos/endlessafe-ai-ops</a>
+</footer>
+<script>
+// starfield
+const cv=document.getElementById('stars'),cx=cv.getContext('2d');let W,H,pts=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;pts=Array.from({length:110},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.3,s:Math.random()*.35+.08,o:Math.random()}))}rs();addEventListener('resize',rs);
+(function loop(){cx.clearRect(0,0,W,H);for(const p of pts){p.y+=p.s;if(p.y>H)p.y=0;cx.globalAlpha=.25+p.o*.5;cx.fillStyle='#ffd9a0';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}cx.globalAlpha=1;requestAnimationFrame(loop)})();
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(el=>{const t=+el.dataset.count;let v=0;const iv=setInterval(()=>{v+=Math.max(1,Math.round(t/30));if(v>=t){v=t;clearInterval(iv)}el.textContent=v+(t===100?'%':'')},28)})}}),{threshold:.2});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// SOP Q&A
+const QA=[
+ {q:'Berapa lama komplain harus ditanggapi?',a:'Komplain harus ditanggapi maksimal 1x24 jam sejak diterima.',c:'sop-penanganan-komplain.md'},
+ {q:'APAR tak lolos inspeksi diapakan?',a:'APAR ditarik dari stok jual, diberi label “TIDAK LAYAK — PERLU SERVIS”, dan jangan dijual atau dikirim.',c:'sop-apar-inspeksi.md'},
+ {q:'Pesanan > Rp 10 jt disetujui siapa?',a:'Pesanan di atas Rp 10.000.000 wajib disetujui supervisor sebelum dikirim.',c:'sop-pengiriman-safety-equipment.md'}];
+const qc=document.getElementById('qchips'),ans=document.getElementById('answer');
+QA.forEach((item,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=item.q;b.onclick=()=>{qc.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');let j=0;ans.innerHTML='';const iv=setInterval(()=>{ans.textContent=item.a.slice(0,j+=2);if(j>=item.a.length){clearInterval(iv);ans.innerHTML=item.a+'<br><span class="cite">📎 '+item.c+' · confidence 0,95</span>' }},12)};qc.appendChild(b)});
+// invoice demo
+const INV={
+ 1:{raw:'INVOICE — PT Proteksi Api Nusantara\nNomor: INV-2026-1142 · 2026-12-10\nAPAR Powder ABC 6 kg × 20 · APAR CO2 5 kg × 10\nTotal: Rp 32.745.000',nomor:'INV-2026-1142',vendor:'PT Proteksi Api Nusantara',total:32745000,conf:.92,st:'<span class="ok">✓ approved otomatis</span>'},
+ 2:{raw:'INVOICE — CV Safety Mandiri\nNomor: INV-2026-1143 · 2026-12-12\nHelm Safety SNI × 50 · Harness Full Body × 15\nTotal: Rp 19.369.500',nomor:'INV-2026-1143',vendor:'CV Safety Mandiri',total:19369500,conf:.92,st:'<span class="ok">✓ approved otomatis</span>'},
+ 3:{raw:'INVOICE — (scan buram)\nNomor: INV-2026-11?? · tanggal tak terbaca\nAPAR Powder ABC — jumlah & harga tak terbaca\nTotal: Rp 8.???.000',nomor:'—',vendor:'PT Proteksi Api Nusantara',total:0,conf:.45,st:'<span class="warn">⚠ needs human review</span>'}};
+document.querySelectorAll('[data-inv]').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('[data-inv]').forEach(c=>c.classList.remove('on'));b.classList.add('on');
+ const d=INV[b.dataset.inv];document.getElementById('invraw').textContent=d.raw;
+ const out=document.getElementById('invout');out.style.display='grid';
+ document.getElementById('o-nomor').textContent=d.nomor;document.getElementById('o-vendor').textContent=d.vendor;
+ document.getElementById('o-conf').textContent=d.conf;document.getElementById('o-status').innerHTML=d.st;
+ document.getElementById('confbar').style.width=(d.conf*100)+'%';
+ const el=document.getElementById('o-total');let v=0;const step=Math.max(1,Math.round(d.total/40));
+ const iv=setInterval(()=>{v+=step;if(v>=d.total){v=d.total;clearInterval(iv)}el.textContent='Rp '+v.toLocaleString('id-ID')},25);
+});
+// RBAC demo
+const DOCS=[
+ {n:'SOP Inspeksi APAR',c:'internal'},{n:'SOP Pengiriman',c:'internal'},
+ {n:'SOP Penanganan Komplain',c:'internal'},{n:'SOP Harga Supplier',c:'confidential'}];
+let role='staff';
+function renderDocs(){
+ document.getElementById('docs').innerHTML=DOCS.map(d=>{
+  const ok=d.c!=='confidential'||role!=='staff';
+  return `<div class="doc ${ok?'':'denied'}"><span>${d.n} <span style="color:var(--mut);font-size:13px">· ${d.c}</span></span><span class="pill ${ok?'yes':'no'}">${ok?'✓ bisa dibuka':'✕ ditolak'}</span></div>`}).join('');
+ document.getElementById('pii').textContent = role==='admin'
+   ? 'Budi — NIK 3273010101900001, HP 081234567890 (tampil: admin)'
+   : 'Budi — NIK [DIREDAKSI], HP [DIREDAKSI]';
+}
+document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('[data-role]').forEach(c=>c.classList.remove('on'));b.classList.add('on');role=b.dataset.role;renderDocs()});
+renderDocs();
+</script>
+</body>
+</html>
